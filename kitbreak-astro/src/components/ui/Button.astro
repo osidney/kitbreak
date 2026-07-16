@@ -1,0 +1,48 @@
+---
+interface Props {
+  href?: string;
+  variant?: 'primary' | 'secondary' | 'outline' | 'whatsapp';
+  size?: 'sm' | 'md' | 'lg';
+  type?: 'button' | 'submit';
+  target?: string;
+  rel?: string;
+  class?: string;
+}
+
+const {
+  href,
+  variant = 'primary',
+  size = 'md',
+  type = 'button',
+  target,
+  rel,
+  class: className = '',
+} = Astro.props;
+
+const baseClasses = 'inline-flex items-center justify-center gap-2 font-heading font-semibold rounded-full transition-all hover:shadow-lg hover:scale-105 focus:outline-none focus:ring-2 focus:ring-offset-2';
+
+const variantClasses = {
+  primary: 'bg-gradient-to-b from-brand-red to-brand-red-dark text-white focus:ring-brand-red',
+  secondary: 'bg-brand-gold text-brand-dark hover:bg-brand-gold-dark focus:ring-brand-gold',
+  outline: 'border-2 border-white text-white hover:bg-white/10 focus:ring-white',
+  whatsapp: 'bg-[#25D366] hover:bg-[#128C7E] text-white focus:ring-[#25D366]',
+};
+
+const sizeClasses = {
+  sm: 'px-4 py-2 text-sm',
+  md: 'px-6 py-3 text-base',
+  lg: 'px-8 py-4 text-lg',
+};
+
+const classes = `${baseClasses} ${variantClasses[variant]} ${sizeClasses[size]} ${className}`;
+---
+
+{href ? (
+  <a href={href} target={target} rel={rel} class={classes}>
+    <slot />
+  </a>
+) : (
+  <button type={type} class={classes}>
+    <slot />
+  </button>
+)}

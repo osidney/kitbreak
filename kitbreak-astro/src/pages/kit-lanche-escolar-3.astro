@@ -1,0 +1,120 @@
+---
+import ServicePage from '../components/ui/ServicePage.astro';
+import FAQSection from '../components/ui/FAQSection.astro';
+import Section from '../components/ui/Section.astro';
+
+const benefits = [
+  {
+    title: 'Kits lacrados',
+    description: 'Cada aluno recebe um kit individual, lacrado e pronto para consumo.',
+    icon: '<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',
+  },
+  {
+    title: 'Flow Pack',
+    description: 'Somos a única empresa do RJ com embaladora automática Flow Pack para sanduíches.',
+    icon: '<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>',
+  },
+  {
+    title: 'Entrega cedo',
+    description: 'Entrega agendada a partir das 6h, inclusive antes do início das aulas.',
+    icon: '<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>',
+  },
+  {
+    title: 'Nota fiscal',
+    description: 'Orçamento transparente, com nota fiscal e frete incluído.',
+    icon: '<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>',
+  },
+];
+
+const steps = [
+  {
+    title: 'Solicite o orçamento',
+    description: 'Informe a quantidade de alunos, data do passeio e local de entrega.',
+  },
+  {
+    title: 'Personalize o kit',
+    description: 'Montamos kits adequados à idade e às necessidades da turma, com opções para restrições alimentares.',
+  },
+  {
+    title: 'Entrega no horário',
+    description: 'Receba os kits lacrados e organizados antes do embarque ou início da atividade.',
+  },
+];
+
+const faqs = [
+  {
+    question: 'Os kits são seguros para alunos com alergias?',
+    answer: 'Sim. Montamos kits por faixa etária e necessidades, incluindo opções para alergias, sem glúten e sem lactose.',
+  },
+  {
+    question: 'Qual o pedido mínimo para escolas?',
+    answer: 'O pedido mínimo é de 20 kits, com orçamento transparente e frete já incluído.',
+  },
+  {
+    question: 'Vocês entregam antes do embarque?',
+    answer: 'Sim. As entregas são agendadas a partir das 6h, antes do embarque ou do início das aulas.',
+  },
+  {
+    question: 'Qual o prazo de antecedência?',
+    answer: '48h para itens perecíveis e 24h sem perecíveis. Demandas urgentes são avaliadas conforme disponibilidade.',
+  },
+  {
+    question: 'O orçamento inclui nota fiscal?',
+    answer: 'Sim. O orçamento é transparente e a nota fiscal facilita a gestão da escola.',
+  },
+];
+---
+
+<ServicePage
+  title="Kit Lanche Escolar no RJ"
+  pageTitle="Kit Lanche Escolar no RJ | Passeios, Eventos e Atividades"
+  description="Kit lanche escolar no RJ: lanches individuais, lacrados e higiênicos para passeios, eventos e atividades escolares. Entrega agendada a partir das 6h."
+  image="/images/optimized/hero-escolar.webp"
+  imageAlt="Kit lanche escolar entregue para excursão no Rio de Janeiro"
+  imageWidth={500}
+  imageHeight={500}
+  preloadHero
+  intro="Organizar lanche para um passeio, evento ou atividade da escola não precisa tomar o tempo da coordenação nem expor os alunos a risco. A Kit Break entrega kit lanches individuais, lacrados e prontos."
+  content="Em vez de comprar a granel, montar e embalar na correria, cada aluno recebe um kit individual, lacrado e pronto para consumo. Mais higiene, controle exato por aluno e praticidade para a equipe escolar.
+
+O kit lanche resolve esses pontos de uma vez: chega pronto, lacrado, no horário e com nota fiscal. Chega lacrado e organizado, sem montagem na escola. Cada item é selado individualmente, com menos manipulação. Chega antes do embarque ou do início da aula, sem atraso.
+
+A segurança alimentar dos alunos começa na embalagem. Somos a única empresa do Rio de Janeiro com embaladora automática Flow Pack para kit lanches e sanduíches. Cada item é selado individualmente, com menor manipulação e mais controle sanitário, proteção máxima para a saúde dos alunos.
+
+Atendemos a cidade do Rio de Janeiro e parte do Grande Rio, num raio de cerca de 40 km da nossa unidade de produção, em Jacarepaguá. Entrega agendada a partir das 6h, sem taxa extra. Montamos kits para alergias, intolerâncias e dietas especiais."
+  benefits={benefits}
+  steps={steps}
+/>
+
+<Section background="gradient" padding="xl">
+  <div class="container-custom">
+    <div class="max-w-3xl mx-auto text-center">
+      <h2 class="font-heading font-bold text-3xl lg:text-4xl text-white mb-6 text-balance">
+        Precisa apresentar para a direção ou mantenedora?
+      </h2>
+      <p class="text-white/80 text-lg mb-8">
+        Use estes argumentos prontos para defender a contratação do kit lanche escolar:
+      </p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-left">
+        <div class="bg-white/10 backdrop-blur-sm rounded-xl p-5 border border-white/10">
+          <p class="text-white font-heading font-semibold mb-2">✓ Segurança alimentar</p>
+          <p class="text-white/70 text-sm">Cada item lacrado individualmente, com menor risco sanitário.</p>
+        </div>
+        <div class="bg-white/10 backdrop-blur-sm rounded-xl p-5 border border-white/10">
+          <p class="text-white font-heading font-semibold mb-2">✓ Orçamento transparente</p>
+          <p class="text-white/70 text-sm">Valor fechado por aluno, com nota fiscal e sem desperdício.</p>
+        </div>
+        <div class="bg-white/10 backdrop-blur-sm rounded-xl p-5 border border-white/10">
+          <p class="text-white font-heading font-semibold mb-2">✓ Praticidade logística</p>
+          <p class="text-white/70 text-sm">Chega pronto para distribuir, sem montagem na escola.</p>
+        </div>
+        <div class="bg-white/10 backdrop-blur-sm rounded-xl p-5 border border-white/10">
+          <p class="text-white font-heading font-semibold mb-2">✓ Entrega pontual</p>
+          <p class="text-white/70 text-sm">Agendada antes do embarque, sem taxa extra.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</Section>
+
+<FAQSection items={faqs} title="Perguntas sobre kit lanche escolar" />

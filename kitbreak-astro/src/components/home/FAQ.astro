@@ -1,0 +1,40 @@
+---
+import Section from '../ui/Section.astro';
+import Accordion from '../ui/Accordion.astro';
+
+const faqs = [
+  {
+    question: 'Qual o pedido mínimo de kit lanche?',
+    answer: 'Atendemos a partir de 20 kits. Para grandes eventos e empresas, oferecemos condições especiais e logística personalizada.',
+  },
+  {
+    question: 'Quais regiões do Rio de Janeiro vocês atendem?',
+    answer: 'Atendemos todo o município do Rio de Janeiro e Grande Rio, com entregas agendadas de acordo com a logística do evento.',
+  },
+  {
+    question: 'É possível personalizar o conteúdo dos kits?',
+    answer: 'Sim! Oferecemos opções de kits para diferentes preferências alimentares, incluindo opções doces, salgadas, light e vegetarianas.',
+  },
+  {
+    question: 'Qual o prazo de entrega?',
+    answer: 'Recomendamos solicitar o orçamento com pelo menos 48 horas de antecedência. Para eventos de grande porte, quanto antes, melhor.',
+  },
+  {
+    question: 'Os kits são higienizados e seguros?',
+    answer: 'Sim. Todos os kits são montados individualmente, lacrados e embalados em ambiente controlado, seguindo critérios de higiene e segurança alimentar.',
+  },
+];
+---
+
+<Section background="white" padding="xl" id="duvidas">
+  <div class="max-w-3xl mx-auto">
+    <div class="text-center mb-12">
+      <span class="text-brand-red font-heading font-semibold text-sm uppercase tracking-wider">Dúvidas Frequentes</span>
+      <h2 class="font-heading font-bold text-3xl lg:text-4xl text-brand-dark mt-3 text-balance">
+        Perguntas mais comuns
+      </h2>
+    </div>
+
+    <Accordion items={faqs} />
+  </div>
+</Section>

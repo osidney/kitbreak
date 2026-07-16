@@ -1,0 +1,128 @@
+---
+import ServicePage from '../components/ui/ServicePage.astro';
+import FAQSection from '../components/ui/FAQSection.astro';
+import Section from '../components/ui/Section.astro';
+
+const benefits = [
+  {
+    title: 'Sem buffet',
+    description: 'Acabe com filas, louças e equipe extra para servir os participantes.',
+    icon: '<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>',
+  },
+  {
+    title: 'Mais higiene',
+    description: 'Kits individuais embalados, sem alimentos expostos ao ambiente do evento.',
+    icon: '<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>',
+  },
+  {
+    title: 'Redução de custos',
+    description: 'Pague apenas pela quantidade de kits contratados, sem desperdício e custos ocultos.',
+    icon: '<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>',
+  },
+  {
+    title: 'Pontualidade',
+    description: 'Entrega agendada no horário combinado, sem atrasos para sua programação.',
+    icon: '<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>',
+  },
+];
+
+const steps = [
+  {
+    title: 'Defina o perfil',
+    description: 'Informe a quantidade de pessoas, data e local do evento para receber uma proposta personalizada.',
+  },
+  {
+    title: 'Escolha a composição',
+    description: 'Nossa equipe sugere combinações ideais para coffee break. Você ajusta e aprova.',
+  },
+  {
+    title: 'Receba pronto',
+    description: 'Os kits chegam organizados e embalados individualmente, prontos para distribuição.',
+  },
+];
+
+const faqs = [
+  {
+    question: 'Por que substituir o coffee break em mesa por kits individuais?',
+    answer: 'O coffee break tradicional pode gerar filas, aglomeração, alimentos expostos, desperdício e necessidade de equipe no local. Os kits individuais resolvem todos esses pontos.',
+  },
+  {
+    question: 'O que inclui um kit de coffee break?',
+    answer: 'Geralmente inclui sanduíche, bebida (suco, refrigerante ou água) e itens complementares como biscoito, mini bolo ou barra de cereal, tudo embalado individualmente.',
+  },
+  {
+    question: 'Posso personalizar os itens do kit?',
+    answer: 'Sim. Você informa o perfil do evento e nós sugerimos combinações ideais. É possível ajustar itens conforme necessidade.',
+  },
+  {
+    question: 'Qual o prazo mínimo para pedir?',
+    answer: 'Para kits com itens perecíveis, o prazo mínimo é de 48h. Pedidos urgentes podem ser avaliados conforme disponibilidade.',
+  },
+];
+---
+
+<ServicePage
+  title="Coffee Break Corporativo com Kit Lanche Individual"
+  pageTitle="Coffee Break Corporativo | Alternativa Prática com Kit Lanche"
+  description="Substitua o buffet do coffee break por kits lanche individuais. Mais prático, higiênico e econômico para eventos corporativos no RJ."
+  image="/images/optimized/hero-coffee.webp"
+  imageAlt="Coffee break corporativo com kit lanche individual organizado"
+  imageWidth={900}
+  imageHeight={600}
+  preloadHero
+  intro="Pare de usar buffet! Organizar coffee break tradicional pode gerar filas, desperdício, louças e custos extras. A Kit Break oferece uma alternativa prática: kits lanches individuais, prontos para distribuição."
+  content="O coffee break em kits individuais é mais prático, econômico e não exige equipe de apoio. Distribuição rápida, sem desperdício e com segurança sanitária para eventos corporativos.
+
+Empresas estão abandonando o coffee break tradicional por uma solução que reduz custos, melhora a organização e elimina problemas com montagem, atraso e distribuição. Cada participante recebe seu kit pronto, sem filas e sem contato com alimentos expostos.
+
+A eficiência que seu evento exige: kits higienizados e embalados individualmente, sem alimentos expostos e sem necessidade de estrutura no local. Empresas destacam pontualidade, organização e qualidade dos kits.
+
+A Kit Break atende eventos corporativos, treinamentos, reuniões e ações externas no Rio de Janeiro, com entrega pontual e logística planejada."
+  benefits={benefits}
+  steps={steps}
+/>
+
+<Section background="light" padding="xl">
+  <div class="container-custom">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+      <div>
+        <span class="text-brand-red font-heading font-semibold text-sm uppercase tracking-wider">Caso Real</span>
+        <h2 class="font-heading font-bold text-2xl lg:text-3xl text-brand-dark mt-3 mb-6 text-balance">
+          "Substituímos o coffee break tradicional por kits individuais e foi uma das melhores decisões"
+        </h2>
+        <blockquote class="text-brand-gray leading-relaxed italic border-l-4 border-brand-red pl-6 mb-6">
+          "Ganhamos em qualidade, organização, custo e pontualidade. Foi uma das melhores decisões para nossos eventos corporativos."
+        </blockquote>
+        <p class="text-brand-dark font-heading font-semibold">Cliente Kit Break</p>
+        <p class="text-brand-gray text-sm">Empresa no Rio de Janeiro</p>
+      </div>
+      <div class="bg-white rounded-2xl p-8 shadow-lg">
+        <h3 class="font-heading font-bold text-xl text-brand-dark mb-4">Mais organização, menor custo e maior segurança</h3>
+        <ul class="space-y-3 text-brand-gray">
+          <li class="flex items-start gap-3">
+            <svg class="text-brand-red shrink-0 mt-1" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            Cada participante recebe seu kit individual
+          </li>
+          <li class="flex items-start gap-3">
+            <svg class="text-brand-red shrink-0 mt-1" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            Sem filas ou aglomeração
+          </li>
+          <li class="flex items-start gap-3">
+            <svg class="text-brand-red shrink-0 mt-1" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            Alimentos protegidos e embalados
+          </li>
+          <li class="flex items-start gap-3">
+            <svg class="text-brand-red shrink-0 mt-1" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            Controle exato de quantidade
+          </li>
+          <li class="flex items-start gap-3">
+            <svg class="text-brand-red shrink-0 mt-1" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            Redução de desperdício
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</Section>
+
+<FAQSection items={faqs} title="Perguntas sobre coffee break com kit lanche" />

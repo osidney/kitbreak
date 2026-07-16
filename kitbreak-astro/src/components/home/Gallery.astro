@@ -1,0 +1,71 @@
+---
+import Section from '../ui/Section.astro';
+
+const images = [
+  { src: '/images/optimized/gallery-1.webp', alt: 'Paletes com caixas de kit lanche Kit Break prontos para entrega no Rio de Janeiro.' },
+  { src: '/images/optimized/gallery-2.webp', alt: 'Fileira de kit lanches individuais organizados em bancada para distribuição em evento corporativo no Rio de Janeiro.' },
+  { src: '/images/optimized/gallery-3.webp', alt: 'Entrega de kit lanche individual lacrado para alunos em excursão no Rio de Janeiro.' },
+  { src: '/images/optimized/gallery-4.webp', alt: 'Mãos segurando kit lanche individual lacrado durante viagem de ônibus no Rio de Janeiro.' },
+  { src: '/images/optimized/gallery-5.webp', alt: 'Kit lanches individuais lacrados prontos para distribuição em ambiente corporativo no Rio de Janeiro.' },
+  { src: '/images/optimized/gallery-6.webp', alt: 'Membro de equipe de staff recebendo kit lanche individual em grande evento no Rio de Janeiro.' },
+];
+
+// Triplicar para loop infinito suave
+const trackImages = [...images, ...images, ...images];
+---
+
+<Section background="light" padding="xl" id="fotos">
+  <div class="text-center mb-10">
+    <span class="text-brand-red font-heading font-semibold text-sm uppercase tracking-wider">Galeria</span>
+    <h2 class="font-heading font-bold text-3xl lg:text-4xl text-brand-dark mt-3 text-balance">
+      Veja como entregamos organização e qualidade
+    </h2>
+  </div>
+
+  <div class="relative">
+    {/* Fade masks */}
+    <div class="pointer-events-none absolute inset-y-0 left-0 w-8 sm:w-16 bg-gradient-to-r from-brand-light to-transparent z-10"></div>
+    <div class="pointer-events-none absolute inset-y-0 right-0 w-8 sm:w-16 bg-gradient-to-l from-brand-light to-transparent z-10"></div>
+
+    {/* Infinite scrolling track */}
+    <div class="overflow-hidden" role="region" aria-label="Galeria de fotos da Kit Break">
+      <div
+        id="gallery-track"
+        class="flex w-max animate-gallery-scroll hover:[animation-play-state:paused]"
+      >
+        {trackImages.map((image) => (
+          <div
+            class="gallery-slide group shrink-0 w-[280px] sm:w-[360px] lg:w-[420px] px-2 sm:px-3"
+          >
+            <div class="aspect-[4/3] overflow-hidden rounded-2xl shadow-lg transition-all duration-500 group-hover:shadow-2xl group-hover:scale-[1.02]">
+              <img
+                src={image.src}
+                alt={image.alt}
+                width="500"
+                height="500"
+                class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</Section>
+
+<style>
+  @keyframes gallery-scroll {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-33.333%);
+    }
+  }
+
+  .animate-gallery-scroll {
+    animation: gallery-scroll 35s linear infinite;
+  }
+</style>

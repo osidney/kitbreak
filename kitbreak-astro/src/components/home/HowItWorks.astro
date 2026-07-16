@@ -1,0 +1,42 @@
+---
+import Section from '../ui/Section.astro';
+
+const steps = [
+  {
+    number: '01',
+    title: 'Solicitação',
+    description: 'Você nos conta sobre o evento, número de participantes, preferências alimentares e local de entrega no RJ.',
+  },
+  {
+    number: '02',
+    title: 'Definição',
+    description: 'Montamos uma proposta personalizada com opções de kit lanche, valores e logística de entrega.',
+  },
+  {
+    number: '03',
+    title: 'Produção e Entrega',
+    description: 'Produzimos os kits com higiene e padronização e entregamos no horário e local combinados.',
+  },
+];
+---
+
+<Section background="light" padding="xl">
+  <div class="text-center mb-12 lg:mb-16">
+    <span class="text-brand-red font-heading font-semibold text-sm uppercase tracking-wider">Como Funciona</span>
+    <h2 class="font-heading font-bold text-3xl lg:text-4xl text-brand-dark mt-3 text-balance">
+      Kit lanche do pedido à entrega em 3 passos
+    </h2>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+    {steps.map((step) => (
+      <div class="relative bg-white rounded-2xl p-8 shadow-md hover:shadow-xl transition-shadow">
+        <span class="absolute -top-6 left-8 font-heading font-bold text-6xl text-brand-red/10">{step.number}</span>
+        <div class="relative z-10">
+          <h3 class="font-heading font-bold text-xl text-brand-dark mb-3">{step.title}</h3>
+          <p class="text-brand-gray leading-relaxed">{step.description}</p>
+        </div>
+      </div>
+    ))}
+  </div>
+</Section>

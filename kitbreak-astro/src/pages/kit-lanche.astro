@@ -1,0 +1,92 @@
+---
+import ServicePage from '../components/ui/ServicePage.astro';
+import FAQSection from '../components/ui/FAQSection.astro';
+
+const benefits = [
+  {
+    title: 'Controle por participante',
+    description: 'Quantidade planejada conforme o número de convidados, evitando desperdícios e imprevistos.',
+    icon: '<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+  },
+  {
+    title: 'Segurança alimentar',
+    description: 'Alimentos embalados individualmente, reduzindo manuseio no local e aumentando a higiene.',
+    icon: '<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>',
+  },
+  {
+    title: 'Sem estrutura extra',
+    description: 'Dispensa buffet, equipe de serviço e montagem no local do evento.',
+    icon: '<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>',
+  },
+  {
+    title: 'Entrega pontual',
+    description: 'Kits produzidos em ambiente controlado e entregues no horário e local combinados.',
+    icon: '<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>',
+  },
+];
+
+const steps = [
+  {
+    title: 'Solicitação',
+    description: 'Informe a quantidade de participantes, data e local do evento para receber uma proposta personalizada.',
+  },
+  {
+    title: 'Personalização',
+    description: 'Apresentamos opções de kit lanche conforme o perfil do seu evento. Você aprova a composição ideal.',
+  },
+  {
+    title: 'Entrega',
+    description: 'Produzimos e entregamos os kits prontos para distribuição, no local e horário agendados.',
+  },
+];
+
+const faqs = [
+  {
+    question: 'O que inclui um kit lanche individual?',
+    answer: 'O kit lanche normalmente inclui sanduíche, bebida e itens complementares como biscoito ou bolo, todos embalados individualmente para facilitar a distribuição em eventos.',
+  },
+  {
+    question: 'Qual o pedido mínimo?',
+    answer: 'O pedido mínimo é de 20 kits, feitos conforme o número de participantes do seu evento.',
+  },
+  {
+    question: 'Vocês entregam em toda a cidade do Rio de Janeiro?',
+    answer: 'Sim. Entregamos em toda a cidade do Rio de Janeiro no dia, local e no horário agendado. Atendemos o Rio de Janeiro com logística própria e terceirizada.',
+  },
+  {
+    question: 'Qual o prazo de antecedência?',
+    answer: 'Kits com perecíveis, pedidos com antecedência de 48h. Sem perecíveis, dependendo da quantidade e localidade, até para o mesmo dia.',
+  },
+  {
+    question: 'Há taxa de entrega?',
+    answer: 'Não cobramos taxa extra de entrega. O orçamento vai com preço final, sem surpresas.',
+  },
+  {
+    question: 'É possível personalizar os kits?',
+    answer: 'Sim. Personalizamos com etiquetas, adesivos e identidade visual conforme sua marca, sem custo adicional.',
+  },
+];
+---
+
+<ServicePage
+  title="Kit Lanche Individual para Eventos e Empresas no RJ"
+  pageTitle="Kit Lanche Corporativo no RJ | Eventos e Treinamentos"
+  description="Kit lanche individual para empresas, treinamentos e eventos corporativos no Rio de Janeiro. Praticidade, higiene e entrega pontual."
+  image="/images/optimized/hero-kit-lanche.webp"
+  imageAlt="Kit lanche corporativo organizado para evento no Rio de Janeiro"
+  imageWidth={500}
+  imageHeight={500}
+  preloadHero
+  intro="Em eventos corporativos, escolares, excursões e ações externas, a alimentação impacta diretamente a logística e o orçamento. O kit lanche individual é a solução prática para quem precisa de organização e controle."
+  content="A Kit Break fornece kit lanche individual para empresas, eventos corporativos e instituições de ensino no Rio de Janeiro. Nosso modelo é baseado em padronização, organização logística e redução de riscos, garantindo que cada participante receba seu kit de forma prática, segura e sem desperdícios.
+
+Organizar a alimentação de um evento corporativo exige planejamento, controle de quantidades e atenção à higiene. Para equipes de RH e organizadores, isso representa mais uma responsabilidade em meio a diversas demandas. O kit lanche individual para eventos simplifica essa logística. Com quantidade planejada por participante, a empresa reduz riscos sanitários, evita desperdícios, controla custos e elimina a necessidade de estrutura para preparo no local.
+
+O modelo individual é indicado sempre que há número definido de participantes e necessidade de organização na distribuição da alimentação. Em cenários onde controle logístico, previsibilidade e redução de desperdício são prioridades, o kit lanche box substitui com eficiência o buffet tradicional.
+
+Nossa produção é realizada em ambiente organizado, com preparo centralizado e montagem padronizada dos kits. Cada unidade é preparada previamente e entregue pronta para consumo, respeitando critérios de higiene e segurança alimentar."
+  benefits={benefits}
+  steps={steps}
+/>
+
+<FAQSection items={faqs} title="Perguntas frequentes sobre kit lanche para eventos" />

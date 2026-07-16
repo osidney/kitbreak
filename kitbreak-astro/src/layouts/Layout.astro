@@ -1,0 +1,105 @@
+---
+import '../styles/global.css';
+import { SITE } from '../data/site';
+import { CONTACT } from '../data/contact';
+import Header from '../components/layout/Header.astro';
+import Footer from '../components/layout/Footer.astro';
+import WhatsAppFloat from '../components/layout/WhatsAppFloat.astro';
+import SEOMeta from '../components/seo/SEOMeta.astro';
+import SchemaOrg from '../components/seo/SchemaOrg.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+  ogImage?: string;
+  ogImageAlt?: string;
+  canonical?: string;
+  noindex?: boolean;
+  schemaType?: 'WebPage' | 'AboutPage' | 'ContactPage' | 'Service' | 'Article';
+  preloadHero?: string;
+  article?: {
+    headline: string;
+    description: string;
+    image?: string;
+    datePublished: string;
+    dateModified?: string;
+    authorName?: string;
+    url?: string;
+  };
+}
+
+const {
+  title,
+  description,
+  ogImage = SITE.ogImage,
+  ogImageAlt,
+  canonical,
+  noindex = false,
+  schemaType = 'WebPage',
+  preloadHero,
+  article,
+} = Astro.props;
+
+const pageTitle = title ? `${title} | Kit Break` : SITE.title;
+const pageDescription = description || SITE.description;
+const pageCanonical = canonical ? `${SITE.url}${canonical}` : `${SITE.url}${Astro.url.pathname}`;
+---
+
+<!doctype html>
+<html lang={SITE.lang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content={SITE.themeColor} />
+    
+    <!-- Performance: preconnect e dns-prefetch para recursos de terceiros -->
+    <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
+    <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin />
+
+    <!-- Preload da imagem hero (LCP) quando informada -->
+    {preloadHero && (
+      <link rel="preload" as="image" href={preloadHero} fetchpriority="high" />
+    )}
+    
+    <!-- Favicons -->
+    <link rel="icon" type="image/webp" sizes="32x32" href="/images/optimized/favicon-32.webp" />
+    <link rel="icon" type="image/webp" sizes="192x192" href="/images/optimized/favicon-192.webp" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/images/optimized/apple-touch-icon.webp" />
+    
+    <SEOMeta
+      title={pageTitle}
+      description={pageDescription}
+      ogImage={ogImage}
+      ogImageAlt={ogImageAlt}
+      canonical={pageCanonical}
+      noindex={noindex}
+      ogType={schemaType === 'Article' ? 'article' : 'website'}
+    />
+    <SchemaOrg type={schemaType} article={article} />
+
+    <!-- Google Tag Manager (via Partytown) -->
+    <script type="text/partytown" is:inline define:vars={{ gtmId: SITE.gtmId }}>
+      (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+      new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+      j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+      'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+      })(window,document,'script','dataLayer',gtmId);
+    </script>
+    <!-- End Google Tag Manager -->
+  </head>
+  <body class="antialiased">
+    <!-- Google Tag Manager (noscript) -->
+    <noscript>
+      <iframe src={`https://www.googletagmanager.com/ns.html?id=${SITE.gtmId}`}
+        height="0" width="0" style="display:none;visibility:hidden"></iframe>
+    </noscript>
+    <!-- End Google Tag Manager (noscript) -->
+
+    <Header />
+    <main>
+      <slot />
+    </main>
+    <Footer />
+    <WhatsAppFloat />
+  </body>
+</html>

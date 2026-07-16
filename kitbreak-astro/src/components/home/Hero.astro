@@ -1,0 +1,58 @@
+---
+import { CONTACT } from '../../data/contact';
+import Button from '../ui/Button.astro';
+
+const heroImage = '/images/optimized/hero-home.webp';
+---
+
+<section class="relative min-h-[600px] lg:min-h-[720px] flex items-center justify-center overflow-hidden">
+  <!-- Background Image -->
+  <div class="absolute inset-0 z-0">
+    <img
+      src={heroImage}
+      alt="Kit lanche individual para empresas e eventos no Rio de Janeiro"
+      width="1920"
+      height="800"
+      class="w-full h-full object-cover"
+      loading="eager"
+      fetchpriority="high"
+      decoding="async"
+    />
+    <div class="absolute inset-0 bg-gradient-to-r from-black/75 via-black/60 to-black/40"></div>
+  </div>
+
+  <!-- Content -->
+  <div class="container-custom relative z-10 pt-16 pb-24 lg:pt-20 lg:pb-32">
+    <div class="max-w-3xl">
+      <h1 class="font-heading font-bold text-3xl sm:text-4xl lg:text-5xl xl:text-6xl text-white leading-tight mb-6 text-balance">
+        Kit Lanche individual para empresas e eventos no Rio de Janeiro
+      </h1>
+      <p class="text-lg sm:text-xl text-gray-100 mb-4 font-accent leading-relaxed max-w-2xl">
+        Fornecimento organizado, com controle por participante e entrega pontual no RJ desde 2002.
+      </p>
+      <p class="text-base text-gray-200 mb-8 leading-relaxed max-w-2xl hidden sm:block">
+        A Kit Break fornece kit lanche individual para empresas, eventos corporativos e instituições de ensino no Rio de Janeiro. Nosso modelo é baseado em padronização, organização logística e redução de riscos.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4">
+        <Button href={CONTACT.whatsappLink} variant="whatsapp" size="lg" target="_blank" rel="noopener noreferrer">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          Solicitar orçamento personalizado
+        </Button>
+        <Button href="/opcoes-de-kit-lanche/" variant="outline" size="lg">
+          Ver opções de kit lanche
+        </Button>
+      </div>
+      <div class="mt-8 flex items-center gap-2 text-white/90 text-sm">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-brand-gold"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        <span>Atendemos grupos de 20 a 300+ pessoas com entrega no Rio de Janeiro.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Wave Divider -->
+  <div class="absolute bottom-0 left-0 right-0 z-10">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 120" preserveAspectRatio="none" class="w-full h-16 lg:h-24 fill-white">
+      <path d="M0,64L48,58.7C96,53,192,43,288,48C384,53,480,75,576,80C672,85,768,75,864,64C960,53,1056,43,1152,48C1248,53,1344,75,1392,85.3L1440,96L1440,120L1392,120C1344,120,1248,120,1152,120C1056,120,960,120,864,120C768,120,672,120,576,120C480,120,384,120,288,120C192,120,96,120,48,120L0,120Z"></path>
+    </svg>
+  </div>
+</section>

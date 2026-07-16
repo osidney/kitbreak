@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+/* Fontes locais — apenas subset latin para português do Brasil */
+@import "@fontsource/montserrat/latin-400.css";
+@import "@fontsource/montserrat/latin-500.css";
+@import "@fontsource/montserrat/latin-600.css";
+@import "@fontsource/montserrat/latin-700.css";
+
+@import "@fontsource/poppins/latin-400.css";
+@import "@fontsource/poppins/latin-500.css";
+
+@import "@fontsource/varela-round/latin-400.css";
+
+@theme {
+  --color-brand-red: #E50000;
+  --color-brand-red-dark: #8B0000;
+  --color-brand-gold: #DEB305;
+  --color-brand-gold-dark: #A88E26;
+  --color-brand-orange: #FE7C00;
+  --color-brand-green: #227244;
+  --color-brand-dark: #1F2937;
+  --color-brand-gray: #4B5563;
+  --color-brand-light: #F5F5F5;
+  --font-heading: "Montserrat", sans-serif;
+  --font-body: "Poppins", sans-serif;
+  --font-accent: "Varela Round", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  color: #1F2937;
+  background-color: #FFFFFF;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+}
+
+.font-accent {
+  font-family: var(--font-accent);
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.container-custom {
+  width: 100%;
+  max-width: 1280px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+@media (min-width: 640px) {
+  .container-custom {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .container-custom {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}

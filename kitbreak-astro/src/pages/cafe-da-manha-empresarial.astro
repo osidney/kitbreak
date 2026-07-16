@@ -1,0 +1,111 @@
+---
+import ServicePage from '../components/ui/ServicePage.astro';
+import FAQSection from '../components/ui/FAQSection.astro';
+import Section from '../components/ui/Section.astro';
+import Card from '../components/ui/Card.astro';
+
+const benefits = [
+  {
+    title: 'Sem montagem',
+    description: 'Kits chegam prontos para distribuir — sem mesa, utensílios ou equipe de apoio.',
+    icon: '<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>',
+  },
+  {
+    title: 'Mais econômico',
+    description: 'Evite custos com buffet, descartáveis e desperdício de alimentos.',
+    icon: '<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>',
+  },
+  {
+    title: 'Rápido e organizado',
+    description: 'Distribuição ágil no início das atividades, sem filas ou atrasos.',
+    icon: '<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>',
+  },
+  {
+    title: 'Higiene garantida',
+    description: 'Itens embalados individualmente, com menor manipulação e mais segurança alimentar.',
+    icon: '<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>',
+  },
+];
+
+const steps = [
+  {
+    title: 'Solicite a proposta',
+    description: 'Informe a quantidade de colaboradores, data e local para receber uma proposta sob medida.',
+  },
+  {
+    title: 'Escolha a composição',
+    description: 'Montamos kits com itens variados para café da manhã, de acordo com o perfil da sua equipe.',
+  },
+  {
+    title: 'Entrega pontual',
+    description: 'Receba os kits prontos para distribuição, no horário e local combinados.',
+  },
+];
+
+const options = [
+  { title: 'Café da manhã prático', description: 'Ideal para grupos que precisam de uma solução rápida, organizada e sem complicação logística.' },
+  { title: 'Café da manhã reforçado', description: 'Mais completo para manter a equipe alimentada com praticidade e sem interrupções.' },
+  { title: 'Kit para deslocamentos', description: 'Fácil de transportar e distribuir, ideal para equipes em campo e ações externas.' },
+  { title: 'Para treinamentos', description: 'Distribuição rápida no início das atividades, sem filas ou atrasos.' },
+];
+
+const faqs = [
+  {
+    question: 'O que inclui o kit de café da manhã?',
+    answer: 'Inclui itens como sanduíche, suco, biscoito, fruta e complementos, todos embalados individualmente e prontos para consumo.',
+  },
+  {
+    question: 'Preciso de equipe para servir?',
+    answer: 'Não. Os kits chegam organizados e prontos para distribuição. Basta posicionar e cada colaborador pega o seu.',
+  },
+  {
+    question: 'Posso personalizar com a marca da empresa?',
+    answer: 'Sim. Oferecemos embalagens personalizadas com a identidade da sua empresa, sem custo adicional.',
+  },
+  {
+    question: 'Qual o pedido mínimo?',
+    answer: 'O pedido mínimo é de 20 kits, com entrega agendada e pontual no RJ.',
+  },
+];
+---
+
+<ServicePage
+  title="Café da Manhã Empresarial no RJ"
+  pageTitle="Café da Manhã Empresarial no RJ | Prático e Organizado"
+  description="Café da manhã empresarial no Rio de Janeiro com kits individuais higienizados e fáceis de distribuir para reuniões, treinamentos e eventos corporativos."
+  image="/images/optimized/hero-cafe.webp"
+  imageAlt="Café da manhã empresarial com kit lanche individual"
+  imageWidth={900}
+  imageHeight={600}
+  preloadHero
+  intro="Organizar café da manhã na empresa costuma virar operação: montar mesa, utensílios, reposição e fila. Troque o café da manhã tradicional por kits individuais e elimine problemas logísticos no seu evento."
+  content="O café da manhã em kits individuais é mais prático, econômico e não exige equipe. Cada colaborador recebe seu kit pronto, sem filas, sem desperdício e sem complicação.
+
+A Kit Break entrega café da manhã empresarial no Rio de Janeiro com kits separados, organizados e prontos para servir — sem montagem e sem equipe extra. Ideal para reuniões, treinamentos, comemorações e eventos internos.
+
+Veja como uma empresa resolveu problemas de atraso, montagem e custo ao substituir o café da manhã tradicional por kits individuais prontos para distribuição. Reduzimos custos, melhoramos a organização e eliminamos problemas com montagem, atraso e distribuição.
+
+Nossa proposta inclui orçamento transparente, entrega agendada e pontual no RJ, sem taxa extra, e atendimento rápido via WhatsApp."
+  benefits={benefits}
+  steps={steps}
+/>
+
+<Section background="light" padding="xl">
+  <div class="container-custom">
+    <div class="text-center mb-12">
+      <span class="text-brand-red font-heading font-semibold text-sm uppercase tracking-wider">Opções</span>
+      <h2 class="font-heading font-bold text-3xl lg:text-4xl text-brand-dark mt-3 text-balance">
+        Escolha o kit ideal para seu café da manhã
+      </h2>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      {options.map((option) => (
+        <Card title={option.title} variant="highlight">
+          {option.description}
+        </Card>
+      ))}
+    </div>
+  </div>
+</Section>
+
+<FAQSection items={faqs} title="Perguntas sobre café da manhã empresarial" />

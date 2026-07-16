@@ -1,0 +1,114 @@
+---
+import ServicePage from '../components/ui/ServicePage.astro';
+import FAQSection from '../components/ui/FAQSection.astro';
+import Section from '../components/ui/Section.astro';
+import Card from '../components/ui/Card.astro';
+
+const benefits = [
+  {
+    title: 'Fácil de distribuir',
+    description: 'Kits individuais que evitam bagunça e facilitam a entrega dentro do ônibus.',
+    icon: '<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>',
+  },
+  {
+    title: 'Sem paradas improvisadas',
+    description: 'Alimentação planejada para manter o grupo alimentado durante toda a viagem.',
+    icon: '<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>',
+  },
+  {
+    title: 'Higiene garantida',
+    description: 'Itens embalados individualmente, ideais para grupos grandes e escolares.',
+    icon: '<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>',
+  },
+  {
+    title: 'Variedade de opções',
+    description: 'Kits leves, reforçados ou completos, conforme a duração do trajeto.',
+    icon: '<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>',
+  },
+];
+
+const steps = [
+  {
+    title: 'Solicite o orçamento',
+    description: 'Informe a quantidade de passageiros, trajeto, data e horário de embarque.',
+  },
+  {
+    title: 'Escolha o kit ideal',
+    description: 'Sugerimos opções de acordo com a duração da viagem e perfil do grupo.',
+  },
+  {
+    title: 'Embarque resolvido',
+    description: 'Entregamos os kits no local de embarque, prontos para distribuição no ônibus.',
+  },
+];
+
+const kitOptions = [
+  { title: 'Kit Excursão Escolar', description: 'Leve, agradável e ideal para excursões escolares. Fácil de transportar, prático para comer no ônibus e muito bem aceito pelas crianças.' },
+  { title: 'Kit Viagem Expressa', description: 'Compacto e eficiente para trajetos curtos e médios. Mantém a energia da viagem sem peso, sem bagunça e sem necessidade de parada.' },
+  { title: 'Kit Café na Estrada', description: 'Perfeito para saídas pela manhã. Equilíbrio ideal entre leveza e sustância para manter o grupo alimentado até a próxima parada.' },
+  { title: 'Kit Viagem Longa', description: 'Para quem vai passar mais tempo na estrada. Mais reforçado, mantém conforto e disposição durante a viagem sem necessidade de paradas improvisadas.' },
+  { title: 'Kit Viagem Completa', description: 'Substitui uma refeição com tranquilidade. Ideal para trajetos extensos, passeios sem parada programada e grupos que precisam de mais sustância.' },
+];
+
+const faqs = [
+  {
+    question: 'Qual o melhor lanche para viagem de ônibus?',
+    answer: 'O ideal é um kit lanche individual, embalado, fácil de consumir durante o trajeto — sem sujeira no ônibus e sem parada extra.',
+  },
+  {
+    question: 'Posso personalizar os kits para a excursão?',
+    answer: 'Sim. Personalizamos com etiquetas, adesivos e identidade visual conforme sua marca ou escola.',
+  },
+  {
+    question: 'Qual o pedido mínimo?',
+    answer: 'O pedido mínimo é de 20 kits, montados conforme a necessidade do seu grupo.',
+  },
+  {
+    question: 'Vocês entregam no ponto de embarque?',
+    answer: 'Sim. Nossas entregas são agendadas a partir das 6h da manhã, garantindo que os kits estejam no ponto de embarque antes do início das atividades.',
+  },
+  {
+    question: 'Qual o prazo de antecedência?',
+    answer: 'Para kits com perecíveis, pedimos 48h de antecedência. Para kits sem perecíveis, dependendo da quantidade e localidade, podemos atender até para o mesmo dia.',
+  },
+];
+---
+
+<ServicePage
+  title="Kit Lanche para Excursão de Ônibus no RJ"
+  pageTitle="Kit Lanche para Excursão de Ônibus RJ | Fácil Distribuição"
+  description="Kit lanche para excursão e viagem de ônibus no RJ. Lanches individuais higienizados, práticos e fáceis de distribuir durante a viagem."
+  image="/images/optimized/hero-excursao.webp"
+  imageAlt="Kit lanche para viagem de ônibus no Rio de Janeiro"
+  imageWidth={500}
+  imageHeight={500}
+  preloadHero
+  intro="Organizar lanche para excursão pode ser difícil e sair caro. O ideal é um kit lanche individual, embalado, fácil de consumir durante o trajeto e sem bagunça."
+  content="Kits com sanduíche, bebida e itens práticos evitam paradas improvisadas e mantêm o grupo alimentado com conforto e higiene. O kit lanche individual é a melhor solução para viagem de ônibus porque já embarca com tudo resolvido: não precisa cortar, montar ou servir.
+
+Oferecemos opções para trajetos curtos, médios ou longos: kits compactos, reforçados ou completos, que substituem uma refeição com tranquilidade.
+
+Higiene garantida durante a viagem. Ideal para grupos grandes e escolares. Nosso processo é simples: você solicita o orçamento, escolhe a composição e recebe os kits prontos no local e horário agendados. Garantimos higiene, organização e pontualidade para o sucesso da sua excursão."
+  benefits={benefits}
+  steps={steps}
+/>
+
+<Section background="light" padding="xl">
+  <div class="container-custom">
+    <div class="text-center mb-12">
+      <span class="text-brand-red font-heading font-semibold text-sm uppercase tracking-wider">Sugestões</span>
+      <h2 class="font-heading font-bold text-3xl lg:text-4xl text-brand-dark mt-3 text-balance">
+        5 sugestões de kit lanche para excursão
+      </h2>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {kitOptions.map((kit) => (
+        <Card title={kit.title}>
+          {kit.description}
+        </Card>
+      ))}
+    </div>
+  </div>
+</Section>
+
+<FAQSection items={faqs} title="Perguntas sobre kit lanche para excursão" />

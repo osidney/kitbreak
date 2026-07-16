@@ -1,0 +1,55 @@
+---
+import { SITE } from '../../data/site';
+import { CONTACT } from '../../data/contact';
+
+interface Props {
+  title: string;
+  description: string;
+  ogImage?: string;
+  ogImageAlt?: string;
+  canonical?: string;
+  noindex?: boolean;
+  ogType?: string;
+}
+
+const { title, description, ogImage = SITE.ogImage, ogImageAlt, canonical, noindex = false, ogType = 'website' } = Astro.props;
+
+const imageAlt = ogImageAlt || description.slice(0, 120);
+const absoluteOgImage = ogImage?.startsWith('/') ? `${SITE.url}${ogImage}` : ogImage;
+---
+
+<title>{title}</title>
+<meta name="description" content={description} />
+<meta name="author" content={CONTACT.companyName} />
+<meta name="copyright" content={CONTACT.companyName} />
+<meta name="geo.region" content="BR-RJ" />
+<meta name="geo.placename" content="Rio de Janeiro" />
+<meta name="language" content="Portuguese" />
+
+{noindex && <meta name="robots" content="noindex, nofollow" />}
+{!noindex && <meta name="robots" content="follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large" />}
+
+<link rel="canonical" href={canonical} />
+
+<!-- Open Graph / Facebook -->
+<meta property="og:locale" content={SITE.locale} />
+<meta property="og:type" content={ogType} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:site_name" content={SITE.name} />
+<meta property="og:image" content={absoluteOgImage} />
+<meta property="og:image:secure_url" content={absoluteOgImage} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:type" content="image/webp" />
+<meta property="og:image:alt" content={imageAlt} />
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={absoluteOgImage} />
+<meta name="twitter:image:alt" content={imageAlt} />
+<meta name="twitter:site" content="@kit_break" />
+<meta name="twitter:creator" content="@kit_break" />

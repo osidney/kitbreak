@@ -1,0 +1,51 @@
+---
+import Section from '../ui/Section.astro';
+import Button from '../ui/Button.astro';
+import { CONTACT } from '../../data/contact';
+---
+
+<Section background="light" padding="xl" id="quem-e">
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+    <div>
+      <span class="text-brand-red font-heading font-semibold text-sm uppercase tracking-wider">Quem é a Kit Break?</span>
+      <h2 class="font-heading font-bold text-3xl lg:text-4xl text-brand-dark mt-3 mb-6 text-balance">
+        Transformamos a alimentação de grupos em uma operação prática e organizada
+      </h2>
+      <div class="prose prose-lg text-brand-gray leading-relaxed space-y-4">
+        <p>
+          A Kit Break fornece kit lanche individual para empresas, eventos corporativos e instituições de ensino no Rio de Janeiro. Nosso modelo é baseado em padronização, organização logística e redução de riscos.
+        </p>
+        <p>
+          Desde 2002, ajudamos organizações a simplificar a logística da alimentação em eventos, treinamentos e ações corporativas, com foco em higiene, padronização e pontualidade.
+        </p>
+        <p>
+          Empresas e organizadores que já utilizaram o kit lanche individual destacam a qualidade dos produtos, a pontualidade na entrega e a organização do serviço.
+        </p>
+      </div>
+      <div class="mt-8 flex flex-col sm:flex-row gap-4">
+        <Button href="/sobre-a-kit-break/" variant="primary" size="md">
+          Conheça a Kit Break
+        </Button>
+        <Button href={CONTACT.whatsappLink} variant="whatsapp" size="md" target="_blank" rel="noopener noreferrer">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          Solicitar orçamento
+        </Button>
+      </div>
+    </div>
+    <div class="relative">
+      <img
+        src="/images/optimized/about.webp"
+        alt="Kits lanche prontos para distribuição em empresa no Rio de Janeiro"
+        width="500"
+        height="500"
+        class="rounded-2xl shadow-xl w-full h-auto"
+        loading="lazy"
+        decoding="async"
+      />
+      <div class="absolute -bottom-6 -left-6 bg-brand-red text-white rounded-2xl p-6 shadow-lg hidden lg:block">
+        <p class="font-heading font-bold text-3xl">+25</p>
+        <p class="text-sm text-white/90">anos de experiência</p>
+      </div>
+    </div>
+  </div>
+</Section>

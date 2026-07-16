@@ -1,0 +1,119 @@
+---
+import ServicePage from '../components/ui/ServicePage.astro';
+import FAQSection from '../components/ui/FAQSection.astro';
+
+const benefits = [
+  {
+    title: 'Monte seu kit',
+    description: 'Combine sanduíches, bebidas, biscoitos e frutas conforme o perfil do seu evento.',
+    icon: '<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>',
+  },
+  {
+    title: 'Variedade de itens',
+    description: 'Opções salgadas, doces, light, vegetarianas e para restrições alimentares.',
+    icon: '<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M7 12h10"/><path d="M10 18h4"/></svg>',
+  },
+  {
+    title: 'Higiene',
+    description: 'Todos os itens embalados individualmente, reduzindo manipulação e riscos.',
+    icon: '<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>',
+  },
+  {
+    title: 'Para todos os eventos',
+    description: 'Ideais para empresas, treinamentos, excursões, eventos corporativos e equipes externas.',
+    icon: '<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+  },
+];
+
+const items = [
+  {
+    category: 'Sanduíches',
+    examples: 'Queijo, queijo e presunto, pasta de frango com milho, blanquet com requeijão, queijo com chester.',
+  },
+  {
+    category: 'Bebidas',
+    examples: 'Suco 200ml, refresco de guaraná, água, bebida láctea — entregues refrigeradas.',
+  },
+  {
+    category: 'Biscoitos e complementos',
+    examples: 'Biscoitos salgados e doces, mini bolo, barra de cereal, amendoim.',
+  },
+  {
+    category: 'Frutas',
+    examples: 'Banana, maçã e salada de frutas (conforme sazonalidade).',
+  },
+];
+
+const faqs = [
+  {
+    question: 'Os kits são fechados ou posso montar a combinação?',
+    answer: 'A Kit Break não trabalha com kits fechados. Cada kit é montado conforme o perfil do evento, o público e o orçamento do cliente. Você informa os detalhes e nossa equipe sugere a combinação ideal.',
+  },
+  {
+    question: 'Qual o pedido mínimo?',
+    answer: 'O pedido mínimo é de 20 kits. Atendemos desde pequenas reuniões até eventos com 300+ participantes.',
+  },
+  {
+    question: 'Posso personalizar as embalagens?',
+    answer: 'Sim, você manda os adesivos e colocamos nas embalagens, sem custo adicional.',
+  },
+  {
+    question: 'Qual o prazo de antecedência?',
+    answer: 'Para kits com itens perecíveis (sanduíche, fruta), o prazo mínimo é de 48h. Para kits sem perecíveis, 24h. Pedidos urgentes podem ser avaliados conforme disponibilidade.',
+  },
+  {
+    question: 'Vocês entregam no local do evento?',
+    answer: 'Sim. Entregamos no local, data e horário agendados em toda a cidade do Rio de Janeiro e parte do Grande Rio, num raio de até 40 km. Sem taxa extra de entrega.',
+  },
+  {
+    question: 'Quais formas de pagamento?',
+    answer: 'O pagamento pode ser feito via boleto, transferência ou Pix, sem taxas adicionais.',
+  },
+];
+---
+
+<ServicePage
+  title="Opções de Kit Lanche para Eventos e Empresas"
+  pageTitle="Opções de Kit Lanche no RJ | Prático e Organizado"
+  description="Veja as opções de kit lanche da Kit Break no RJ. Kits individuais práticos e organizados para empresas, eventos, treinamentos e equipes."
+  image="/images/optimized/hero-opcoes.webp"
+  imageAlt="Opções de kit lanche em box para eventos corporativos"
+  imageWidth={900}
+  imageHeight={600}
+  preloadHero
+  intro="Monte o kit lanche ideal para o seu evento. Oferecemos combinações variadas de sanduíches, bebidas, biscoitos e frutas, com flexibilidade para atender diferentes perfis e orçamentos."
+  content="As opções de kit lanche da Kit Break são pensadas para oferecer praticidade e variedade. Você pode montar combinações leves, completas ou personalizadas, de acordo com o horário do evento, o perfil dos participantes e o orçamento disponível.
+
+Diferente do buffet tradicional, os kits lanche são embalados individualmente, reduzindo a manipulação de alimentos e evitando exposição ao ambiente. Essa é a forma mais prática e organizada de alimentar grupos em eventos.
+
+Os kits podem incluir sanduíches (queijo, presunto, blanquet, chester, pasta de frango), bebidas (suco 200ml, refresco, água, bebida láctea – entregues refrigeradas), biscoitos, mini bolo, barra de cereal, amendoim e frutas (banana, maçã, salada de frutas).
+
+Empresas, treinamentos, excursões, eventos corporativos e equipes externas encontram na Kit Break a solução ideal para simplificar a logística de alimentação."
+  benefits={benefits}
+  steps={[
+    { title: 'Solicite', description: 'Informe a quantidade de pessoas, data e local do evento.' },
+    { title: 'Monte', description: 'Escolha a composição ideal entre as opções de sanduíches, bebidas e complementos.' },
+    { title: 'Aprove', description: 'Receba os kits prontos para distribuição, organizados e embalados individualmente.' },
+  ]}
+>
+  <section slot="after-content" class="py-16 lg:py-20 bg-brand-light">
+    <div class="container-custom">
+      <div class="text-center mb-12">
+        <span class="text-brand-red font-heading font-semibold text-sm uppercase tracking-wider">Itens Disponíveis</span>
+        <h2 class="font-heading font-bold text-3xl lg:text-4xl text-brand-dark mt-3 text-balance">
+          O que pode compor seu kit
+        </h2>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {items.map((item) => (
+          <div class="bg-white rounded-2xl p-6 shadow-md hover:shadow-xl transition-shadow">
+            <h3 class="font-heading font-bold text-lg text-brand-dark mb-2">{item.category}</h3>
+            <p class="text-brand-gray text-sm leading-relaxed">{item.examples}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</ServicePage>
+
+<FAQSection items={faqs} title="Perguntas sobre opções de kit lanche" />

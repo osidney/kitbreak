@@ -1,0 +1,33 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Hero from '../components/home/Hero.astro';
+import ClientsCarousel from '../components/home/ClientsCarousel.astro';
+import HowItWorks from '../components/home/HowItWorks.astro';
+import Advantages from '../components/home/Advantages.astro';
+import Comparison from '../components/home/Comparison.astro';
+import Gallery from '../components/home/Gallery.astro';
+import Testimonials from '../components/home/Testimonials.astro';
+import FAQ from '../components/home/FAQ.astro';
+import QuoteForm from '../components/home/QuoteForm.astro';
+import AboutSnippet from '../components/home/AboutSnippet.astro';
+
+const heroImage = '/images/optimized/hero-home.webp';
+---
+
+<Layout
+  title="Kit Lanche individual para Empresas e Eventos no RJ"
+  description="Kit lanche individual para empresas e eventos no Rio de Janeiro. Kits prontos para distribuição, com organização, higiene e entrega pontual."
+  ogImageAlt="Kit lanche individual para empresas e eventos no Rio de Janeiro"
+  preloadHero={heroImage}
+>
+  <Hero />
+  <ClientsCarousel />
+  <Advantages />
+  <HowItWorks />
+  <Comparison />
+  <Gallery />
+  <Testimonials />
+  <FAQ />
+  <AboutSnippet />
+  <QuoteForm />
+</Layout>

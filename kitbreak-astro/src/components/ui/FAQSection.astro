@@ -1,0 +1,25 @@
+---
+import Section from './Section.astro';
+import Accordion from './Accordion.astro';
+
+interface Props {
+  items: { question: string; answer: string }[];
+  title?: string;
+  subtitle?: string;
+}
+
+const { items, title = 'Dúvidas Frequentes', subtitle } = Astro.props;
+---
+
+<Section background="white" padding="xl">
+  <div class="max-w-3xl mx-auto">
+    <div class="text-center mb-12">
+      <span class="text-brand-red font-heading font-semibold text-sm uppercase tracking-wider">FAQ</span>
+      <h2 class="font-heading font-bold text-3xl lg:text-4xl text-brand-dark mt-3 text-balance">
+        {title}
+      </h2>
+      {subtitle && <p class="text-brand-gray mt-4">{subtitle}</p>}
+    </div>
+    <Accordion items={items} />
+  </div>
+</Section>

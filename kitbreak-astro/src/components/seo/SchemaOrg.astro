@@ -1,0 +1,161 @@
+---
+import { SITE } from '../../data/site';
+import { CONTACT } from '../../data/contact';
+
+interface ArticleData {
+  headline: string;
+  description: string;
+  image?: string;
+  datePublished: string;
+  dateModified?: string;
+  authorName?: string;
+  url?: string;
+}
+
+interface Props {
+  type?: 'WebPage' | 'AboutPage' | 'ContactPage' | 'Service' | 'Article';
+  article?: ArticleData;
+}
+
+const { type = 'WebPage', article } = Astro.props;
+
+const currentUrl = `${SITE.url}${Astro.url.pathname}`;
+
+const organizationSchema = {
+  '@context': 'https://schema.org',
+  '@type': ['FoodEstablishment', 'Organization'],
+  '@id': `${SITE.url}/#organization`,
+  name: CONTACT.companyName,
+  url: SITE.url,
+  logo: {
+    '@type': 'ImageObject',
+    url: SITE.logo,
+    width: 150,
+    height: 150,
+  },
+  image: SITE.logo,
+  description: 'Fornecedora de Kit Lanches Individuais prontos para consumo no Rio de Janeiro.',
+  telephone: `+55-${CONTACT.phoneRaw.replace('55', '')}`,
+  email: CONTACT.email,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Rua Edgard Werneck, 101. Bloco 1. Casa 101.',
+    addressLocality: 'Jacarepaguá, Rio de Janeiro',
+    addressRegion: 'RJ',
+    postalCode: CONTACT.cep,
+    addressCountry: 'BR',
+  },
+  priceRange: 'R$',
+  foundingDate: CONTACT.foundingDate,
+  legalName: CONTACT.legalName,
+  vatID: CONTACT.cnpj,
+  openingHours: CONTACT.openingHours,
+  sameAs: [
+    CONTACT.social.facebook,
+    CONTACT.social.twitter,
+    CONTACT.social.instagram,
+  ],
+};
+
+const websiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': `${SITE.url}/#website`,
+  url: SITE.url,
+  name: SITE.name,
+  alternateName: 'Kit Lanche',
+  publisher: {
+    '@id': `${SITE.url}/#organization`,
+  },
+  inLanguage: SITE.lang,
+  potentialAction: {
+    '@type': 'SearchAction',
+    target: `${SITE.url}/?s={search_term_string}`,
+    'query-input': 'required name=search_term_string',
+  },
+};
+
+const baseWebpageSchema = {
+  '@context': 'https://schema.org',
+  '@type': type === 'Service' ? 'Service' : type,
+  '@id': currentUrl,
+  url: currentUrl,
+  name: SITE.name,
+  description: SITE.description,
+  isPartOf: {
+    '@id': `${SITE.url}/#website`,
+  },
+  about: {
+    '@id': `${SITE.url}/#organization`,
+  },
+  inLanguage: SITE.lang,
+  provider: {
+    '@id': `${SITE.url}/#organization`,
+  },
+};
+
+const webpageSchema =
+  type === 'Article' && article
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'Article',
+        '@id': article.url || currentUrl,
+        url: article.url || currentUrl,
+        headline: article.headline,
+        description: article.description,
+        image: article.image ? [article.image] : undefined,
+        datePublished: article.datePublished,
+        dateModified: article.dateModified || article.datePublished,
+        author: {
+          '@type': 'Person',
+          name: article.authorName || CONTACT.companyName,
+        },
+        publisher: {
+          '@id': `${SITE.url}/#organization`,
+        },
+        isPartOf: {
+          '@id': `${SITE.url}/#website`,
+        },
+        inLanguage: SITE.lang,
+      }
+    : baseWebpageSchema;
+
+// BreadcrumbList para páginas internas
+const pathParts = Astro.url.pathname.split('/').filter(Boolean);
+let breadcrumbSchema;
+
+if (pathParts.length > 0) {
+  const breadcrumbItems = [
+    {
+      '@type': 'ListItem',
+      position: 1,
+      name: 'Home',
+      item: SITE.url,
+    },
+    ...pathParts.map((part, index) => {
+      const url = `${SITE.url}/${pathParts.slice(0, index + 1).join('/')}/`;
+      const name = part
+        .replace(/-/g, ' ')
+        .replace(/\b\w/g, (c) => c.toUpperCase());
+      return {
+        '@type': 'ListItem',
+        position: index + 2,
+        name,
+        item: url,
+      };
+    }),
+  ];
+
+  breadcrumbSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: breadcrumbItems,
+  };
+}
+
+const schemas = breadcrumbSchema
+  ? [organizationSchema, websiteSchema, webpageSchema, breadcrumbSchema]
+  : [organizationSchema, websiteSchema, webpageSchema];
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(schemas)} />

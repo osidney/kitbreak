@@ -1,0 +1,30 @@
+---
+interface Props {
+  id?: string;
+  class?: string;
+  background?: 'white' | 'light' | 'dark' | 'gradient';
+  padding?: 'sm' | 'md' | 'lg' | 'xl';
+}
+
+const { id, class: className = '', background = 'white', padding = 'lg' } = Astro.props;
+
+const bgClasses = {
+  white: 'bg-white',
+  light: 'bg-brand-light',
+  dark: 'bg-brand-dark text-white',
+  gradient: 'bg-gradient-to-br from-brand-dark to-[#2d3748] text-white',
+};
+
+const paddingClasses = {
+  sm: 'py-8',
+  md: 'py-12',
+  lg: 'py-16 lg:py-20',
+  xl: 'py-20 lg:py-28',
+};
+---
+
+<section id={id} class={`${bgClasses[background]} ${paddingClasses[padding]} ${className}`}>
+  <div class="container-custom">
+    <slot />
+  </div>
+</section>

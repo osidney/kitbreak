@@ -1,0 +1,65 @@
+---
+const clients = [
+  { name: 'Michelin', src: '/images/optimized/client-michelin.webp' },
+  { name: 'Itaú', src: '/images/optimized/client-itau.webp' },
+  { name: 'Petrobras', src: '/images/optimized/client-petrobras.webp' },
+  { name: 'Papelex', src: '/images/optimized/client-papelex.webp' },
+  { name: 'Red Bull', src: '/images/optimized/client-redbull.webp' },
+  { name: 'Profarma', src: '/images/optimized/client-profarma.webp' },
+  { name: 'Smart Fit', src: '/images/optimized/client-smartfit.webp' },
+  { name: 'Bodytech', src: '/images/optimized/client-bodytech.webp' },
+];
+
+// Triplicar logos para garantir loop suave mesmo em telas grandes
+const duplicatedClients = [...clients, ...clients, ...clients];
+---
+
+<section class="py-10 bg-white border-b border-gray-100">
+  <div class="container-custom">
+    <p class="text-center text-sm font-heading font-semibold uppercase tracking-wider text-brand-gray mb-6">
+      Empresas que confiam na Kit Break
+    </p>
+
+    <div class="relative overflow-hidden rounded-xl bg-white py-6">
+      <!-- Gradient masks -->
+      <div class="absolute left-0 top-0 bottom-0 w-8 sm:w-12 bg-gradient-to-r from-white to-transparent z-10 pointer-events-none"></div>
+      <div class="absolute right-0 top-0 bottom-0 w-8 sm:w-12 bg-gradient-to-l from-white to-transparent z-10 pointer-events-none"></div>
+
+      <!-- Carousel track -->
+      <div class="flex animate-scroll hover:[animation-play-state:paused]">
+        {duplicatedClients.map((client) => (
+          <div
+            class="flex-shrink-0 flex items-center justify-center px-5 sm:px-8 lg:px-10"
+            style="min-width: 200px;"
+          >
+            <img
+              src={client.src}
+              alt={client.name}
+              width="180"
+              height="90"
+              class="h-12 sm:h-14 lg:h-16 w-auto object-contain opacity-60 grayscale hover:grayscale-0 hover:opacity-100 transition-all duration-300"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  @keyframes scroll {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-33.333%);
+    }
+  }
+
+  .animate-scroll {
+    animation: scroll 30s linear infinite;
+    width: max-content;
+  }
+</style>

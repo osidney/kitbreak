@@ -1,0 +1,115 @@
+---
+import ServicePage from '../components/ui/ServicePage.astro';
+import FAQSection from '../components/ui/FAQSection.astro';
+import Section from '../components/ui/Section.astro';
+import Card from '../components/ui/Card.astro';
+
+const benefits = [
+  {
+    title: 'Pronto para distribuir',
+    description: 'Chega lacrado e organizado, sem preparo nem voluntários na cozinha.',
+    icon: '<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>',
+  },
+  {
+    title: 'Prestação de contas',
+    description: 'Valor fechado por pessoa e nota fiscal, facilitando a prestação de contas ao financiador.',
+    icon: '<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>',
+  },
+  {
+    title: 'Segurança sanitária',
+    description: 'Cada item selado individualmente, com menor manipulação e risco sanitário.',
+    icon: '<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>',
+  },
+  {
+    title: 'Flexibilidade',
+    description: 'Atendemos a partir de 20 kits, com capacidade para 300+ por entrega, inclusive fins de semana.',
+    icon: '<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>',
+  },
+];
+
+const steps = [
+  {
+    title: 'Solicite a proposta',
+    description: 'Informe a quantidade de beneficiários, data, horário e local da ação social.',
+  },
+  {
+    title: 'Ajuste ao orçamento',
+    description: 'Montamos kits conforme o valor disponível, sem perder qualidade e segurança alimentar.',
+  },
+  {
+    title: 'Entrega no local',
+    description: 'Entregamos os kits lacrados e prontos para distribuição, no horário combinado.',
+  },
+];
+
+const actions = [
+  { title: 'Ações em comunidades', description: 'Distribuição organizada em comunidades e mutirões.' },
+  { title: 'Projetos recorrentes', description: 'Apoio a projetos recorrentes e atividades com beneficiários.' },
+  { title: 'Ações de saúde', description: 'Mutirões, doação de sangue e ações de prevenção.' },
+  { title: 'Ações sociais e culturais', description: 'Ações sociais, culturais e esportivas.' },
+];
+
+const faqs = [
+  {
+    question: 'É possível montar kits conforme o orçamento do projeto?',
+    answer: 'Sim. Montamos o kit alinhado ao orçamento disponível e às necessidades dos atendidos, incluindo opções para restrições alimentares.',
+  },
+  {
+    question: 'Qual o pedido mínimo?',
+    answer: 'O pedido mínimo é de 20 kits, com orçamento transparente e frete já incluído.',
+  },
+  {
+    question: 'O orçamento inclui nota fiscal?',
+    answer: 'Sim. O orçamento é transparente e a nota facilita a prestação de contas do projeto.',
+  },
+  {
+    question: 'Vocês entregam aos fins de semana e feriados?',
+    answer: 'Sim. As entregas são agendadas, inclusive fins de semana e feriados, no horário combinado.',
+  },
+  {
+    question: 'Qual o prazo de antecedência?',
+    answer: '48h para itens perecíveis e 24h sem perecíveis. Demandas urgentes são avaliadas conforme disponibilidade.',
+  },
+];
+---
+
+<ServicePage
+  title="Kit Lanche para Projeto Social no RJ"
+  pageTitle="Kit Lanche para Projeto Social no RJ | Prático e Higiênico"
+  description="Kit lanche para projeto social e ações sociais no RJ. Lanches individuais, lacrados e prontos para distribuir, com orçamento transparente e entrega pontual."
+  image="/images/optimized/hero-projeto-social.webp"
+  imageAlt="Produção de kit lanche para projetos sociais no Rio de Janeiro"
+  imageWidth={500}
+  imageHeight={500}
+  preloadHero
+  intro="Alimentar dezenas ou centenas de pessoas numa ação social não precisa de cozinha, voluntários no preparo nem risco sanitário. A Kit Break entrega kit lanches individuais, lacrados e prontos — é só distribuir."
+  content="Muitos projetos sociais montam lanche na hora, com voluntários e estrutura improvisada, o que consome tempo, gera risco sanitário e dificulta a prestação de contas. Com o kit lanche individual, você resolve esses cinco pontos de uma vez: chega pronto, lacrado, com nota fiscal e orçamento transparente.
+
+Chega lacrado e organizado, sem preparo nem voluntários na cozinha. Cada item selado individualmente, com menos manipulação e menos risco. Valor fechado por pessoa e nota fiscal, fácil de prestar contas. Montamos o kit conforme o orçamento do projeto. Horário agendado, inclusive fins de semana e feriados, sem taxa extra.
+
+A segurança alimentar do seu projeto fica garantida. Cada kit é selado individualmente em embaladora Flow Pack, com menor manipulação e mais controle sanitário, o que reduz o risco em distribuição para muita gente. Estamos no mercado desde 2002, com produção própria e entrega agendada.
+
+Atendemos a cidade do Rio de Janeiro e parte do Grande Rio, num raio de cerca de 40 km da nossa unidade de produção, em Jacarepaguá. Entrega agendada e sem taxa extra, inclusive fins de semana e feriados. A partir de 20 kits, com capacidade para 300+ por entrega."
+  benefits={benefits}
+  steps={steps}
+/>
+
+<Section background="light" padding="xl">
+  <div class="container-custom">
+    <div class="text-center mb-12">
+      <span class="text-brand-red font-heading font-semibold text-sm uppercase tracking-wider">Aplicações</span>
+      <h2 class="font-heading font-bold text-3xl lg:text-4xl text-brand-dark mt-3 text-balance">
+        Para quais ações o kit lanche é ideal
+      </h2>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      {actions.map((action) => (
+        <Card title={action.title} variant="highlight">
+          {action.description}
+        </Card>
+      ))}
+    </div>
+  </div>
+</Section>
+
+<FAQSection items={faqs} title="Perguntas sobre kit lanche para projeto social" />
